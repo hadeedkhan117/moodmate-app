@@ -1,0 +1,212 @@
+ 
+ 
+ /* Sidebar styles */
+ #sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    top: 0;
+    right: 0;
+    background-color: #343a40;
+    overflow-x: hidden;
+    transition: 0.4s;
+    padding-top: 60px;
+    z-index: 1050;
+  }
+
+  #sidebar a {
+    padding: 10px 20px;
+    text-decoration: none;
+    color: white;
+    display: block;
+    transition: 0.3s;
+  }
+
+  #sidebar .close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 30px;
+    color: white;
+    background: none;
+    border: none;
+  }
+
+  #sidebar a:hover {
+    background-color: #495057;
+  }
+
+  .hero-section {
+    position: relative;
+    background: url('../img/background.jpg') no-repeat center center/cover;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    color: white;
+  }
+
+  .hero-overlay {
+    background-color: rgba(0, 0, 0, 0.726); /* RGBA overlay */
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+  #navbarUser {
+    background-color: #f1f5ff;
+    border-color: #050817;
+    color: #656d91;
+    border-radius: 30px;
+    transition: 0.3s ease;
+  }
+  
+  #navbarUser:hover {
+    background-color: #04060f;
+    color: white;
+  }
+  
+
+  @media (max-width: 768px) {
+    .hero-section {
+      height: auto;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero-img {
+      max-width: 200px;
+      margin-top: 20px;
+    }
+}
+.sec-thir{
+    padding-top: 20px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    height: 100vh;
+    background-color: rgb(52, 52, 74);
+}
+.trird-sec{
+    border-radius: 20px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    padding-top: 50px;
+    
+}
+.cont-text{
+    font-size: large;
+    font-weight: bold;
+}
+
+.testimonial-section {
+  background-color: rgba(0, 45, 100, 0.85);
+  padding: 40px;
+  border-radius: 15px;
+  color: #fff;
+  max-width: 1200px;
+  margin: 50px auto;
+}
+.testimonial-card {
+  background-color: #fff;
+  color: #333;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  height: 100%;
+}
+.testimonial-card img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+.quote-icon {
+  font-size: 2rem;
+  color: #007bff;
+}
+.carousel-indicators [data-bs-target] {
+  background-color: #fff;
+}
+.add-review-btn {
+  background-color: #ffc107;
+  color: #000;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+.blurred { filter: blur(6px); transition: filter .25s ease; }
+
+    /* Popup background with image */
+    .chat-content{
+      position: relative;
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      background: url("../img/help2.jpg") center/cover no-repeat;
+    }
+    .chat-content::before{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(270deg,
+        rgba(0,0,0,.55), rgba(86, 81, 108, 0.45), rgba(0,180,255,.45), rgba(0,0,0,.55));
+      background-size: 600% 600%;
+      animation: gradientDrift 12s ease infinite;
+      z-index:0;
+    }
+    @keyframes gradientDrift{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+    .chat-content > *{ position: relative; z-index: 1; }
+    .btn-close-white{ filter: invert(1); opacity: .9; }
+
+    /* Chat area */
+    #chatArea {
+      max-height: 300px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .user-message {
+      align-self: flex-end;
+      background: rgba(0,180,255,0.8);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 12px 12px 0 12px;
+      max-width: 80%;
+    }
+    .bot-message {
+      align-self: flex-start;
+      background: rgba(255,255,255,0.85);
+      color: #000;
+      padding: 8px 12px;
+      border-radius: 12px 12px 12px 0;
+      max-width: 80%;
+    }
+
+  .footer-link {
+    color: #bbb;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-link:hover {
+    color: #fff;
+  }
+  .social-icon {
+    font-size: 1.3rem;
+    margin: 0 8px;
+    color: #bbb;
+    transition: color 0.3s;
+  }
+  .social-icon:hover {
+    color: #fff;
+  }

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mental Wellness Tips</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../style/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f4f9f9;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .tip-card {
+            transition: transform 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .emoji-circle {
+            width: 60px;
+            height: 60px;
+            font-size: 28px;
+            border-radius: 50%;
+            background-color: #e1f5fe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+
+        .header-section {
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            color: white;
+            padding: 60px 20px;
+            border-radius: 0 0 30px 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 mb-0">
+    <!-- Logo and Brand -->
+    <a class="navbar-brand d-flex align-items-center" href="#">
+      <img src="../img/logo-removebg-preview.png" alt="Logo" height="40" class="me-2">
+      <span class="fw-bold fs-4">MoodMate</span>
+    </a>
+
+    <!-- Toggler -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Center and Right Items -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- Centered nav links -->
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link text-white" href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="#">Services</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+            More
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="./chat.html">Chat-AI</a></li>
+            <li><a class="dropdown-item" href="./html/moodjournal.html">Journal</a></li>
+          </ul>
+        </li>
+      </ul>
+
+     <!-- Right aligned user button -->
+<ul class="navbar-nav ms-auto">
+
+  <!-- 🔹 Login Button (hidden when logged in) -->
+  <li class="nav-item" id="loginNavItem">
+    <a href="./html/register.html#loginSectionId" 
+       class="btn btn-outline-primary px-3 py-1"
+       style="border-radius: 30px; font-weight: 600;">
+      Login
+    </a>
+  </li>
+
+  <!-- 🔹 User Dropdown (hidden when logged out) -->
+  <li class="nav-item dropdown" id="userDropdown" style="display: none;">
+    <a class="btn btn-outline-primary dropdown-toggle px-3 py-1 d-flex align-items-center gap-2"
+       href="#" id="navbarUser" role="button" data-bs-toggle="dropdown" aria-expanded="false"
+       style="border-radius: 30px; font-weight: 600;">
+       
+      <!-- User Icon -->
+      <span id="userIcon"
+        class="bg-white text-dark rounded-circle d-inline-flex justify-content-center align-items-center"
+        style="width: 28px; height: 28px; font-size: 14px; font-weight: bold;">
+        <i class="bi bi-person-circle"></i>
+      </span>
+
+      <!-- Username -->
+      <span id="navbarUsername">User</span>
+    </a>
+
+    <ul class="dropdown-menu dropdown-menu-end mt-2" aria-labelledby="navbarUser">
+      <li><a class="dropdown-item" href="#" onclick="logoutUser()" id="logoutBtn">Logout</a></li>
+    </ul>
+  </li>
+</ul>
+
+    </div>
+  </nav>
+    <!-- ✅ Removed extra </nav> -->
+
+    <!-- Sidebar (if used for mobile) -->
+    <div id="sidebar">
+        <button class="close-btn" onclick="closeSidebar()">×</button>
+        <a href="../index.html">Home</a>
+        <a href="#">Services</a>
+        <a href="#">Therapy</a>
+        <a href="../html/moodjournal.html">Journal</a>
+        <a href="#">Login</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="row align-items-center">
+                <!-- Left Text -->
+                <div class="col-md-6">
+                    <h1 class="display-4 fw-bold" data-aos="zoom-in" data-aos-duration="2000">Mental Tips</h1>
+                    <p class="lead fs-6 fw-semibold">"Nurture your mind—one small thought at a time. 🧠💫"</p>
+                    <a href="#tips-sec" class="btn btn-outline-light mt-3">Explore Now<span
+                            style="margin-left: 10px;"><i class="bi bi-arrow-down-circle"></i></span></a>
+                </div>
+
+                <!-- Right Image -->
+                <div class="col-md-6 text-center">
+                    <img src="../img/doctor-removebg-preview.png" alt="Hero" class="img-fluid hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="tips-sec">
+     <div class="container my-5" data-aos="fade-up">
+        <div class="text-center mb-4">
+            <h2 style="font-family: 'Times New Roman', Times, serif; font-size: 2em; font-weight: bold;">🧠 Mental Health Qoutes</h2>
+            <p class="text-muted">Select a category to get a helpful quote</p>
+
+            <!-- Category Buttons with Icons -->
+            <div class="btn-group flex-wrap gap-2" role="group">
+                <button class="btn btn-outline-primary" onclick="loadQuote('motivation')">🌟 Motivation</button>
+                <button class="btn btn-outline-success" onclick="loadQuote('anxiety')">😌 Anxiety</button>
+                <button class="btn btn-outline-warning" onclick="loadQuote('focus')">🎯 Focus</button>
+                <button class="btn btn-outline-danger" onclick="loadQuote('confidence')">💪 Confidence</button>
+            </div>
+        </div>
+
+        <!-- Quote Display Card -->
+        <div class="p-4 bg-light rounded shadow text-center" data-aos="fade-up" id="quoteCard">
+            <div class="fs-2 mb-2" id="quoteIcon">🌟</div>
+            <h4 id="categoryTitle" class="mb-3 fw-semibold text-primary">Motivation</h4>
+            <p id="quoteText" class="fs-5 fst-italic">Loading quote...</p>
+            <p id="quoteAuthor" class="fw-bold text-secondary"></p>
+            <button class="btn btn-outline-dark mt-3" onclick="loadQuote(currentCategory)">🔄 New Quote</button>
+        </div>
+    </div>
+
+    <!-- Tips Section -->
+    <div class="container-fluid py-5" style="background-color: rgb(73, 89, 84);" data-aos="fade-up">
+        <div class="row g-4">
+<h1 class="text-center my-5" style="font-weight: bold; font-family: 'Times New Roman', Times, serif; font-size: 2em;">🧠 Mental Health Tips</h1>
+            <!-- Tip 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card tip-card p-4 text-center h-100 shadow-sm">
+                    <div class="emoji-circle mx-auto">🌞</div>
+                    <h5 class="fw-bold">Start Your Day with Gratitude</h5>
+                    <p class="text-muted">Write down 3 things you’re thankful for each morning. It boosts positivity.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tip 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card tip-card p-4 text-center h-100 shadow-sm">
+                    <div class="emoji-circle mx-auto">🧘</div>
+                    <h5 class="fw-bold">Practice Mindfulness</h5>
+                    <p class="text-muted">Spend 5-10 minutes daily focusing on your breath and letting go of tension.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tip 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card tip-card p-4 text-center h-100 shadow-sm">
+                    <div class="emoji-circle mx-auto">📵</div>
+                    <h5 class="fw-bold">Limit Screen Time</h5>
+                    <p class="text-muted">Take digital breaks and avoid screens at least 30 minutes before bed.</p>
+                </div>
+            </div>
+
+            <!-- Tip 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card tip-card p-4 text-center h-100 shadow-sm">
+                    <div class="emoji-circle mx-auto">💬</div>
+                    <h5 class="fw-bold">Talk It Out</h5>
+                    <p class="text-muted">Don't bottle it up — talk to a friend, therapist, or write it in a journal.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tip 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card tip-card p-4 text-center h-100 shadow-sm">
+                    <div class="emoji-circle mx-auto">🚶‍♂️</div>
+                    <h5 class="fw-bold">Take Walks</h5>
+                    <p class="text-muted">A 15-minute walk in nature can calm your mind and improve your mood.</p>
+                </div>
+            </div>
+
+            <!-- Tip 6 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card tip-card p-4 text-center h-100 shadow-sm">
+                    <div class="emoji-circle mx-auto">😴</div>
+                    <h5 class="fw-bold">Sleep Well</h5>
+                    <p class="text-muted">Create a bedtime routine and aim for 7–8 hours of restful sleep.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+   
+  <!-- 🌙 MoodMate Footer -->
+<footer class="footer bg-dark text-light pt-5 pb-3 mt-5">
+  <div class="container">
+    <div class="row gy-4">
+      
+      <!-- Logo & About -->
+      <div class="col-md-4 text-center text-md-start">
+        <h4 class="fw-bold">🌙 MoodMate</h4>
+        <p class="small">
+          Your companion for better mental health.  
+          Reflect, connect, and grow with MoodMate.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 text-center">
+        <h5 class="fw-bold mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="./html/moodjournal.html" class="footer-link">Mood Journal</a></li>
+          <li><a href="./html/chat.html" class="footer-link">AI Chatbot</a></li>
+          <li><a href="./html/tips.html" class="footer-link">Wellness Tips</a></li>
+          <li><a href="#revi-sec" class="footer-link">Testimonials</a></li>
+        </ul>
+      </div>
+
+      <!-- Social Media -->
+      <div class="col-md-4 text-center text-md-end">
+        <h5 class="fw-bold mb-3">Connect With Us</h5>
+        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="social-icon"><i class="bi bi-envelope-fill"></i></a>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <hr class="border-secondary my-4">
+    <div class="text-center small">
+      © <span id="year"></span> MoodMate. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap Icons CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+
+    <!-- Scripts -->
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <!-- AOS JS -->
+    <script>
+        AOS.init({
+            once: false,
+            duration: 1200
+        });
+    </script>
+    
+  
+    <script type="module" src="../js/auth.js"></script>
+
+
+
+
+
+    <script>
+        AOS.init(); // Initialize AOS animations
+
+        const categories = {
+            motivation: {
+                icon: "🌟",
+                title: "Motivation",
+                quotes: [
+                    { text: "Don’t watch the clock; do what it does. Keep going.", author: "Sam Levenson" },
+                    { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+                    { text: "The harder you work for something, the greater you'll feel when you achieve it.", author: "Anonymous" },
+                    {text: "Success is the sum of small efforts, repeated day in and day out.",author: "Robert Collier" },
+  {text: "Doubt kills more dreams than failure ever will.",author: "Suzy Kassem" },
+  {text: "You didn’t come this far to only come this far.",author: "Tom Brady"}
+                ]
+            },
+            anxiety: {
+                icon: "😌",
+                title: "Anxiety Relief",
+                quotes: [
+                    { text: "You don’t have to control your thoughts. You just have to stop letting them control you.", author: "Dan Millman" },
+                    { text: "Nothing diminishes anxiety faster than action.", author: "Walter Anderson" },
+                    { text: "Just when the caterpillar thought the world was over, it became a butterfly.", author: "Zen proverb" },
+                    {
+                        text: "You are not your anxiety. You are the awareness that experiences it.",
+                        author: "Shannon L. Alder"
+                    },
+                    { text: "Worrying is like a rocking chair: it gives you something to do but never gets you anywhere..", author: "Erma Bombeck" },
+                    {
+                        text: "Inhale peace. Exhale worry.",
+                        author: "Unknown"
+                    }
+                ]
+            },
+            focus: {
+                icon: "🎯",
+                title: "Focus & Clarity",
+                quotes: [
+                    { text: "Starve your distractions, feed your focus.", author: "Anonymous" },
+                    { text: "Focus on being productive instead of busy.", author: "Tim Ferriss" },
+                    { text: "You can do anything, but not everything.", author: "David Allen" },
+                    {
+                        text: "The successful warrior is the average man, with laser-like focus.",
+                        author: "Bruce Lee"
+                    },
+                    {
+                        text: "One day or day one. You decide.",
+                        author: "Paulo Coelho"
+                    },
+                    {
+                        text: "Discipline is choosing between what you want now and what you want most.",
+                        author: "Abraham Lincoln"
+                    }
+                ]
+            },
+            confidence: {
+                icon: "💪",
+                title: "Confidence Boost",
+                quotes: [
+                    { text: "Believe in yourself and all that you are.", author: "Christian Larson" },
+                    { text: "With confidence, you have won before you have started.", author: "Marcus Garvey" },
+                    { text: "No one can make you feel inferior without your consent.", author: "Eleanor Roosevelt" },
+                    {
+                        text: "You are more capable than you realize.",
+                        author: "Unknown"
+                    },
+                    {
+                        text: "Confidence comes not from always being right but from not fearing to be wrong.",
+                        author: "Peter T. McIntyre"
+                    },
+                    {
+                        text: "Your value doesn’t decrease based on someone’s inability to see your worth.",
+                        author: "Zig Ziglar"
+                    },
+                    {
+                        text: "Don't wait for confidence. Do it afraid, and confidence will follow.",
+                        author: "Mel Robbins"
+                    },
+                ]
+            }
+        };
+
+        let currentCategory = 'motivation';
+
+        function loadQuote(category) {
+            currentCategory = category;
+            const data = categories[category];
+            const random = data.quotes[Math.floor(Math.random() * data.quotes.length)];
+
+            document.getElementById("quoteIcon").textContent = data.icon;
+            document.getElementById("categoryTitle").textContent = data.title;
+            document.getElementById("quoteText").textContent = `"${random.text}"`;
+            document.getElementById("quoteAuthor").textContent = `— ${random.author}`;
+        }
+
+        // Load initial quote
+        window.addEventListener("DOMContentLoaded", () => loadQuote(currentCategory));
+    </script>
+
+    
+
+</body>
+
+</html>

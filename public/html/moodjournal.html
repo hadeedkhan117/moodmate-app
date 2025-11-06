@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodMate - Mental Wellness Companion </title>
+    <link rel="stylesheet" href="../style/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+     .mood-sec{
+      background: linear-gradient(to bottom, #9a9fa7, #c3cfe2);
+      font-family: 'Segoe UI', sans-serif;
+      height: 280vh;
+      
+    }
+    .mood-box, .suggestion-box, .entry-box, .history-box {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      height: 100%;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .emoji-btn {
+      font-size: 24px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .emoji-btn:hover {
+      transform: scale(1.2);
+    }
+
+    .mood-button {
+      margin: 5px;
+      font-size: 14px;
+    }
+
+    .entry-box textarea {
+      resize: none;
+    }
+
+    .list-group-item small {
+      font-size: 12px;
+    }
+
+    .delete-btn {
+      float: right;
+      font-size: 12px;
+      color: red;
+      cursor: pointer;
+    }
+    #journalHistory {
+  max-height: 250px;   /* default for mobile */
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  background: #fff;
+}
+
+/* ✅ Medium devices (tablets, ≥768px) */
+@media (min-width: 768px) {
+  .mood-sec {
+    height: 200vh; /* tablets */
+  }
+
+  #journalHistory {
+    max-height: 350px;
+  }
+}
+
+@media (max-width: 768px){
+  .mood-sec{
+    height: 400vh;
+  }
+}
+
+
+/* Optional: scrollbar styling */
+#journalHistory::-webkit-scrollbar {
+  width: 8px;
+}
+#journalHistory::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+#journalHistory::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+.history-box {
+  max-height: 350px;       /* fixed height for the whole box */
+  overflow-y: auto;        /* scroll inside */
+  overflow-x: hidden;      /* no horizontal scroll */
+}
+
+/* make sure the UL fills the box */
+.history-box ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Tablets (≥768px) */
+@media (min-width: 768px) {
+  .history-box {
+    max-height: 350px;    /* medium height */
+  }
+   .mood-sec {
+    height: 300vh; /* desktops */
+  }
+}
+
+
+
+
+
+</style>
+
+</head>
+<body>
+
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4 mb-0">
+  <!-- Logo and Brand -->
+  <a class="navbar-brand d-flex align-items-center" href="#">
+    <img src="../img/logo-removebg-preview.png" alt="Logo" height="40" class="me-2">
+    <span class="fw-bold fs-4">MoodMate</span>
+  </a>
+
+  <!-- Toggler -->
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <!-- Center and Right Items -->
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <!-- Centered nav links -->
+    <ul class="navbar-nav mx-auto">
+      <li class="nav-item">
+        <a class="nav-link text-white" href="../index.html">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-white" href="#">Services</a>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+          More
+        </a>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="../html/tips.html">Mental Tips</a></li>
+          <li><a class="dropdown-item" href="./chat.html">ChatBot-AI</a></li>
+        </ul>
+      </li>
+    </ul>
+
+     <!-- Right aligned user button -->
+<ul class="navbar-nav ms-auto">
+
+  <!-- 🔹 Login Button (hidden when logged in) -->
+  <li class="nav-item" id="loginNavItem">
+    <a href="./html/register.html#loginSectionId" 
+       class="btn btn-outline-primary px-3 py-1"
+       style="border-radius: 30px; font-weight: 600;">
+      Login
+    </a>
+  </li>
+
+  <!-- 🔹 User Dropdown (hidden when logged out) -->
+  <li class="nav-item dropdown" id="userDropdown" style="display: none;">
+    <a class="btn btn-outline-primary dropdown-toggle px-3 py-1 d-flex align-items-center gap-2"
+       href="#" id="navbarUser" role="button" data-bs-toggle="dropdown" aria-expanded="false"
+       style="border-radius: 30px; font-weight: 600;">
+       
+      <!-- User Icon -->
+      <span id="userIcon"
+        class="bg-white text-dark rounded-circle d-inline-flex justify-content-center align-items-center"
+        style="width: 28px; height: 28px; font-size: 14px; font-weight: bold;">
+        <i class="bi bi-person-circle"></i>
+      </span>
+
+      <!-- Username -->
+      <span id="navbarUsername">User</span>
+    </a>
+
+    <ul class="dropdown-menu dropdown-menu-end mt-2" aria-labelledby="navbarUser">
+      <li><a class="dropdown-item" href="#" onclick="logoutUser()" id="logoutBtn">Logout</a></li>
+    </ul>
+  </li>
+</ul>
+  </div>
+</nav>
+<!-- ✅ Removed extra </nav> -->
+
+
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="row align-items-center">
+      <!-- Left Text -->
+      <div class="col-md-6">
+      <h1 class="display-4 fw-bold" data-aos="zoom-in" data-aos-duration="2000">Mood Journal</h1>
+        <p class="lead fs-6 fw-semibold">A personal space to record your daily emotions, thoughts, and experiences—helping you reflect, track patterns, and improve your mental well-being over time.</p>
+        <a href="#jour-sec" class="btn btn-outline-light mt-3">Explore Now<span style="margin-left: 10px;"><i class="bi bi-arrow-down-circle"></i></span></a>
+      </div>
+
+      <!-- Right Image -->
+      <div class="col-md-6 text-center">
+        <img src="../img/doctor-removebg-preview.png" alt="Hero" class="img-fluid hero-img">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section id="jour-sec" class="mood-sec container-fluid" style="padding-top: 30px;">
+
+    <div class="container my-4">
+        <div class="card prescription-card shadow-lg border-0 rounded-4 p-4" data-aos="fade-up" data-aos-duration="1000">
+          <div class="card-body text-center">
+            <h4 class="card-title fw-bold mb-3" style="font-family: 'Times New Roman', Times, serif; font-size: 2em;">🧠 Mood Journal Prescription 📝</h4>
+            <p><strong>Patient:</strong> <span id="patientName">You</span></p>
+            <p><strong>Purpose:</strong> To reflect, understand, and regulate your emotions</p>
+            <p><strong>Dosage:</strong></p>
+            <ul class="list-unstyled">
+              <li>🌤 <em>1 mood entry per day</em></li>
+              <li>✍️ <em>Write openly about how you feel</em></li>
+              <li>💡 <em>Use the suggestions to guide reflection</em></li>
+              <li>🕒 <em>Review past entries weekly</em></li>
+            </ul>
+            <p><strong>Instructions:</strong> Tap the emoji that best describes your mood. Write freely. This is your safe space. 💙</p>
+            <p class="text-muted"><strong>Side Effects:</strong> Improved emotional clarity, reduced stress, and better self-awareness 😊</p>
+          </div>
+        </div>
+      </div>
+
+</div>
+
+
+<section class="container my-5">
+
+<!-- Mood Emoji Flexbox -->
+<div class="container my-5" style="width: 60%;" data-aos="fade-up" data-aos-duration="1000">
+    <div class="card shadow p-4 text-center" style="border-radius: 20px;">
+      <h3 class="mb-4 fw-bold" style="font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; font-size:2em;">How's your mood today? 😊</h3>
+      
+      <div class="d-flex justify-content-center gap-4 flex-wrap">
+        <span class="emoji-btn fs-2" data-mood="happy">😊</span>
+        <span class="emoji-btn fs-2" data-mood="sad">😢</span>
+        <span class="emoji-btn fs-2" data-mood="angry">😠</span>
+        <span class="emoji-btn fs-2" data-mood="anxious">😰</span>
+        <span class="emoji-btn fs-2" data-mood="excited">🤩</span>
+        <span class="emoji-btn fs-2" data-mood="tired">😴</span>
+      </div>
+    </div>
+  </div>
+
+
+
+    <div class="row g-4">
+  
+      <!-- Emoji Selector -->
+      <div class="col-12">
+        <div class="mood-box text-center h-100" data-aos="fade-up" data-aos-duration="1000">
+          <h5 class="mb-3 fw-bold">Select Your Mood 😊</h5>
+        
+          <div id="moodOptions">
+            <button class="btn btn-outline-success mood-button" data-mood="happy">Joyful</button>
+            <button class="btn btn-outline-secondary mood-button" data-mood="sad">Down</button>
+            <button class="btn btn-outline-danger mood-button" data-mood="angry">Frustrated</button>
+           <button class="btn btn-outline-primary mood-button" data-mood="anxious">Anxious</button>
+           <button class="btn btn-outline-info mood-button" data-mood="tired">Tired</button>
+           <button class="btn btn-outline-dark mood-button" data-mood="worried">Worried</button>
+           <button class="btn btn-outline-warning mood-button" data-mood="excited">Excited</button>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Suggestion Box -->
+      <div class="container my-5">
+        <div class="row g-4">
+          
+          <!-- Suggestions and Entry Box (First Row) -->
+          <div class="col-md-6" data-aos="flip-left" data-aos-delay="300" data-aos-duration="800">
+            <div class="suggestion-box h-100 p-3 shadow rounded bg-white">
+              <h5 class="text-center fw-semibold" style="font-family: 'Times New Roman', Times, serif;">Suggestions 💡</h5>
+              <p id="moodSuggestion" class="text-muted mt-4">Click a mood to see suggestions.</p>
+            </div>
+          </div>
+      
+          <div class="col-md-6" data-aos="flip-left" data-aos-delay="300" data-aos-duration="800">
+            <div class="entry-box h-100 d-flex flex-column p-3 shadow rounded bg-white">
+              <h5 class="text-center fw-semibold" style="font-family: 'Times New Roman', Times, serif;">Write About It ✍️</h5>
+              <textarea id="moodText" class="form-control my-2" rows="6" placeholder="How are you feeling today?"></textarea>
+              <button class="btn btn-outline-dark mt-auto" id="saveMood">Save Entry</button>
+            </div>
+          </div>
+      
+          <!-- History (Second Row) -->
+          <div class="col-12">
+            <div class="history-box h-100 p-3 shadow rounded bg-white" data-aos="fade" data-aos-duration="1000">
+              <h5 class="fw-semibold" style="font-family: 'Times New Roman', Times, serif;">Past Entries 📖</h5>
+              <ul id="journalHistory" class="list-group small mt-4" style="font-family: sans-serif; font-size: large;"></ul>
+            </div>
+          </div>
+      
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+</section>
+
+
+
+<!-- 🌙 MoodMate Footer -->
+<footer class="footer bg-dark text-light pt-5 pb-3 mt-5">
+  <div class="container">
+    <div class="row gy-4">
+      
+      <!-- Logo & About -->
+      <div class="col-md-4 text-center text-md-start">
+        <h4 class="fw-bold">🌙 MoodMate</h4>
+        <p class="small">
+          Your companion for better mental health.  
+          Reflect, connect, and grow with MoodMate.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-4 text-center">
+        <h5 class="fw-bold mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="./html/moodjournal.html" class="footer-link">Mood Journal</a></li>
+          <li><a href="./html/chat.html" class="footer-link">AI Chatbot</a></li>
+          <li><a href="./html/tips.html" class="footer-link">Wellness Tips</a></li>
+          <li><a href="#revi-sec" class="footer-link">Testimonials</a></li>
+        </ul>
+      </div>
+
+      <!-- Social Media -->
+      <div class="col-md-4 text-center text-md-end">
+        <h5 class="fw-bold mb-3">Connect With Us</h5>
+        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="social-icon"><i class="bi bi-envelope-fill"></i></a>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <hr class="border-secondary my-4">
+    <div class="text-center small">
+      © <span id="year"></span> MoodMate. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap Icons CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <!-- AOS JS -->
+  <script>
+    AOS.init({
+once: false,
+duration: 1200
+});
+</script>
+
+
+
+<script type="module">
+  import { auth } from "../js/firebase.js";
+  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+  const patientName = document.getElementById("patientName");
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      // ✅ Use displayName if available, else email prefix
+      const name = user.displayName || user.email.split("@")[0];
+      patientName.textContent = name;
+    } else {
+      patientName.textContent = "Guest"; // Default when not logged in
+    }
+  });
+</script>
+
+
+
+   <script type="module" src="../js/mood.js" ></script>
+
+<script type="module" src="../js/auth.js"></script>
+ 
+  
+  
+
+</body>
+ 

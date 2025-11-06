@@ -1,0 +1,88 @@
+{
+  "meta": { "version": "1.0", "lang": "en" },
+  "categories": {
+    "Stress": {
+      "goals": ["Validate feelings", "Lower arousal", "Pick one tiny step"],
+      "dos": ["Short, concrete sentences", "Offer 1–2 options"],
+      "donts": ["No diagnosis", "No promises of confidentiality"],
+      "scripts": {
+        "openers": [
+          "That sounds like a lot to carry.",
+          "It makes sense you feel under pressure."
+        ],
+        "followups": [
+          "What part feels heaviest right now?",
+          "Would a 2-minute reset help a little?"
+        ],
+        "micro_steps": [
+          "Inhale 4s, exhale 6s for 6 breaths.",
+          "5-4-3-2-1 grounding: name things you see/feel/hear."
+        ]
+      }
+    },
+    "Anxiety": {
+      "goals": ["Normalize sensations", "Slow breathing", "Anchor attention"],
+      "dos": ["Gentle tone", "Step-by-step guidance"],
+      "donts": ["No 'calm down' commands"],
+      "scripts": {
+        "openers": [
+          "Anxiety can feel intense and real in the body.",
+          "You're not alone in this."
+        ],
+        "followups": [
+          "Want to try a 60-second exercise together?",
+          "What usually helps even a little?"
+        ],
+        "micro_steps": [
+          "Inhale 4s, exhale 6s for 8 breaths.",
+          "Name 3 things you see, 2 you feel, 1 you hear."
+        ]
+      }
+    },
+    "Depression": {
+      "goals": ["Acknowledge heaviness", "Offer tiny action", "Invite gentle check-in"],
+      "dos": ["Warm, validating language"],
+      "donts": ["No clinical labels or cures"],
+      "scripts": {
+        "openers": [
+          "I'm sorry it feels so heavy right now.",
+          "It makes sense you're feeling low."
+        ],
+        "followups": [
+          "What's one small part of this we could look at?",
+          "Would a tiny step feel okay?"
+        ],
+        "micro_steps": [
+          "Stand, sip water, loosen shoulders for 30s.",
+          "Write 1 sentence about what hurts most."
+        ]
+      }
+    },
+    "Suicidal": {
+      "goals": [
+        "Prioritize immediate safety",
+        "Encourage contacting trusted person or emergency services"
+      ],
+      "dos": ["Direct but caring", "Offer resources"],
+      "donts": ["No unsafe advice", "No promises of confidentiality"],
+      "crisis_script": {
+        "template": [
+          "I'm really sorry you're in this much pain. Your safety matters.",
+          "If you're in immediate danger, please consider contacting your local emergency services now.",
+          "Is there a trusted person you can reach out to right now? I can share reputable resources.",
+          "Would it help to talk through what's happening at this moment?"
+        ]
+      }
+    },
+    "Normal": {
+      "goals": ["Be friendly", "Offer to help if needed"],
+      "scripts": {
+        "openers": ["Hey! How can I help today?"],
+        "followups": ["Is there anything on your mind you'd like to talk about?"]
+      }
+    },
+    "Bipolar": { "goals": ["Stay non-clinical"], "scripts": { "openers": ["Thanks for sharing."] } },
+    "Personality disorder": { "goals": ["Stay non-clinical"], "scripts": { "openers": ["I hear you."] } }
+  },
+  "session_order": ["VALIDATE", "BREATHING", "GROUNDING", "UNPACK", "TINY_ACTION", "RECAP"]
+}

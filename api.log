@@ -1,0 +1,20 @@
+/Users/appleenterprises/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+/Users/appleenterprises/Documents/hadeed-repo/api_server_v2.py:82: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [99066]
+INFO:     Waiting for application startup.
+You are using the default legacy behaviour of the <class 'transformers.models.t5.tokenization_t5.T5Tokenizer'>. This is expected, and simply means that the `legacy` (previous) behavior will be used so nothing changes for you. If you want to use the new behaviour, set `legacy=False`. This should only be set if you understand what it means, and thouroughly read the reason why this was added as explained in https://github.com/huggingface/transformers/pull/24565
+Special tokens have been added in the vocabulary, make sure the associated word embeddings are fine-tuned or trained.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8005 (Press CTRL+C to quit)
+✅ Models and flow guide loaded successfully!
+INFO:     127.0.0.1:62422 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62477 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62623 - "POST /api/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62716 - "POST /api/chat HTTP/1.1" 200 OK
